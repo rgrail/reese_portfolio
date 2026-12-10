@@ -21,7 +21,7 @@ A responsive, dark-themed static portfolio built with HTML, CSS, and vanilla Jav
 ## Personalize before publishing
 
 Open `index.html` and replace:
-- `rtgrailer@gmail.com` with the email address you want public.
+- `YOUR_EMAIL@example.com` with the email address you want public.
 - `YOUR_GITHUB_USERNAME` in the GitHub profile link.
 - The education labels if you want the exact degree titles and school names shown.
 
@@ -29,7 +29,7 @@ The hero and project descriptions are written from the information available abo
 
 ## Add repository links to projects
 
-Open `script.js`. Each project is an object in the `projects` collection. To add a repository link, add a `repo` property to the relevant project, for example:
+Open `script.js`. Each project is an object in the `projects` collection. The Premier League Shot Analysis project is already linked to its public repository. For other projects, add a `repo` property to the relevant project, for example:
 
 ```js
 football: {

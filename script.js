@@ -2,10 +2,11 @@ const projects = {
   football: {
     kicker: "01 / SPORTS ANALYTICS",
     title: "Premier League Shot Analysis",
-    description: "A focused sports analytics project exploring shot locations and expected goals (xG). The initial analysis uses Arsenal shot data from a 380-match Premier League dataset, with the broader direction to compare shot patterns across teams.",
-    focus: "Shot location, xG by pitch area, shot outcomes, and communicating attacking patterns through compact visualizations.",
+    description: "An exploratory analysis of Arsenal shot statistics from the 2015/16 Premier League season. Using match-level shot data from the 380-match league dataset, the project examines where shots were taken and how attacking opportunities are distributed across the pitch.",
+    focus: "Shot-location heatmaps, shot distribution, expected goals (xG), and identifying patterns in Arsenal's attacking opportunities.",
     tools: "Python, Pandas, Power BI",
-    status: "The analysis and initial visual exploration are underway. Add the published repository URL when ready."
+    status: "The project notebook is available in the public GitHub repository." ,
+    repo: "https://github.com/rgrail/Arsenal_2015_16_shot_heatmap"
   },
   crime: {
     kicker: "02 / APPLIED ANALYTICS",
@@ -54,7 +55,13 @@ document.querySelectorAll(".project-open").forEach(button => {
     document.querySelector("#modal-tools").textContent = project.tools;
     document.querySelector("#modal-status").textContent = project.status;
     const repo = document.querySelector("#modal-repo");
-    repo.hidden = true;
+    if (project.repo) {
+      repo.href = project.repo;
+      repo.hidden = false;
+    } else {
+      repo.hidden = true;
+      repo.removeAttribute("href");
+    }
     modal.showModal();
   });
 });
@@ -85,4 +92,4 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
 }));
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-// Personalize these two links before publishing. Search for YOUR_EMAIL and YOUR_GITHUB_USERNAME.
+// Update the public contact email in index.html before sharing this portfolio.
