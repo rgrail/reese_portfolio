@@ -1,60 +1,58 @@
-#  Reese's Analytics Portfolio
+# Reese Grailer — Data Analytics Portfolio
 
-Welcome to my personal analytics portfolio! This repository showcases a collection of projects where I explore both **personal** and **business-related problems** using data.
+A responsive, dark-themed static portfolio built with HTML, CSS, and vanilla JavaScript. It is designed for GitHub Pages and requires no build tools, framework, or paid hosting.
 
-##  About
+## Files
 
-This portfolio highlights my passion for solving real-world problems through data. It includes:
+- `index.html` — page structure and project content
+- `styles.css` — responsive visual design
+- `script.js` — project detail modals, project filters, mobile navigation
+- `assets/favicon.svg` — site icon
 
-- Business analytics projects involving data cleaning, analysis, and visualization
-- Personal interest projects inspired by daily life and curiosity
-- Tools used: Python, SQL, Excel, Tableau, Power BI, Github, and more
+## Publish with GitHub Pages
 
-Each project includes:
-- A clear problem statement
-- The tools and techniques used
-- Insights and takeaways
-- Visuals and/or dashboards where applicable
+1. Create a new GitHub repository. A good name is `reese-grailer-portfolio` (or `YOUR_GITHUB_USERNAME.github.io` for a user site).
+2. Extract this folder and upload the files **inside** it to the root of the repository. `index.html` should be at the repository root.
+3. In GitHub, open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)`, then save.
+6. Wait for GitHub Pages to publish the site. The URL will appear in the Pages settings.
 
-##  Projects
+## Personalize before publishing
 
-### [CosmereMindMap](https://github.com/rgrail/CosmereMindMap)
-*Ongoing project!*
+Open `index.html` and replace:
+- `YOUR_EMAIL@example.com` with the email address you want public.
+- `YOUR_GITHUB_USERNAME` in the GitHub profile link.
+- The education labels if you want the exact degree titles and school names shown.
 
-A MindMap visualisation project being done on the popular fantasy book series "Stormlight Archive" written by Brandon Sanderson. The end goal of this visual is to see which characters are seen the most in the series, as well as which characters interacted with eachother the most as well. 
+The hero and project descriptions are written from the information available about your background. Review each description before publishing, especially project scope and status.
 
-<br> 
+## Add repository links to projects
 
-###  [LA Crime EDA and Predictive modeling analysis](https://github.com/rgrail/the_fight_against_crime_LA)
-An analytic project focused on crime data in Los Angeles.  
-**Key highlights:**
-- Exploratory and statistical analysis of crime trends and patterns
-- Forecasting future crime incidents using time series models
-- Key insights and recommendations for stakeholders
+Open `script.js`. Each project is an object in the `projects` collection. To add a repository link, add a `repo` property to the relevant project, for example:
 
-<br>
+```js
+football: {
+  // existing fields...
+  repo: "https://github.com/YOUR_GITHUB_USERNAME/your-project-repo"
+}
+```
 
-###  [Adult Demographic Data EDA](https://github.com/rgrail/demo_data_analysis)
-A short test project in Python going over standard EDA practices and testing my knowledge on Python syntax, structures, and logic.
+Then in the click handler, after `const repo = document.querySelector("#modal-repo");`, replace `repo.hidden = true;` with:
 
+```js
+if (project.repo) {
+  repo.href = project.repo;
+  repo.hidden = false;
+} else {
+  repo.hidden = true;
+}
+```
 
-<br>
-<br>
-More projects coming soon!
+You can also edit project descriptions, tools, and status messages directly in `script.js`.
 
-A few of my passions include Soccer, Video Games, and Reading. So expect a project related to any one of those coming next!
+## Notes
 
-#### Future ideas
-
-- Soccer injury analysis
-- Cosmere book series mind map
-
-##  Purpose
-
-This portfolio is both a reflection of my learning journey and a demonstration of my ability to apply data analytics in various contexts. Whether it's optimizing a business process or uncovering insights from personal data, I enjoy working with data, finding insights, and seeing what other realizations I can discover.
-
-Working with data is fun for me, it is one of my personal hobbies. This will be a space where I can keep track of the things I have done!
-
----
-
-Thanks for visiting! 😀
+- The site uses Google Fonts when a connection is available; system fallbacks are included.
+- No analytics trackers, forms, external JavaScript libraries, or fabricated project metrics are included.
+- Project artwork is created with CSS/SVG elements in the page, so no project screenshots are required to get started.
